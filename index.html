@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Will Scott, robotics portfolio</title>
+<meta name="claude:search" content="Engineering portfolio website for a mechatronics student. A cobalt hero has a robot arm that follows the pointer and shows its joint angles, followed by project cards that open into case studies, a timeline and skills.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<style>
+:root{--blue:#1b35c9;--ink:#101828;--paper:#e9edf2;--white:#fff;--sig:#ffc42e;--mute:#4a5568}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.55 Archivo,system-ui,sans-serif}
+a{color:inherit}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sig);outline-offset:3px}
+h1,h2,h3{font-stretch:122%;font-weight:800;line-height:1.02;letter-spacing:-.015em}
+h2{font-size:clamp(2rem,4.5vw,3.6rem);margin-bottom:28px}
+section{padding:clamp(56px,8vw,110px) clamp(18px,4vw,64px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--blue);color:#fff;min-height:92vh;display:grid;grid-template-columns:1fr 1.1fr;padding:0;position:relative}
+.copy{padding:28px clamp(18px,4vw,64px) 56px;display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+nav{display:flex;gap:26px;flex-wrap:wrap;font-weight:600}nav a{text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.hero h1{font-size:clamp(2.7rem,5.6vw,6rem);margin-bottom:22px}
+.hero p{max-width:46ch;font-size:1.12rem}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{background:var(--sig);color:var(--ink);border:0;padding:13px 22px;font-weight:700;text-decoration:none;border-radius:4px}
+.btn.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.rig{position:relative;min-height:460px;background-image:linear-gradient(#ffffff17 1px,transparent 1px),linear-gradient(90deg,#ffffff17 1px,transparent 1px);background-size:40px 40px}
+#arm{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
+.read{position:absolute;left:20px;right:20px;top:20px;display:flex;gap:28px;flex-wrap:wrap;font-variant-numeric:tabular-nums;pointer-events:none}
+.read div{font-size:.85rem}.read b{display:block;font-size:1.7rem;font-stretch:110%}
+.hint{position:absolute;right:20px;bottom:14px;font-size:.85rem;opacity:.85;pointer-events:none;text-align:right;max-width:34ch}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.rig{min-height:540px}.hint{left:20px;text-align:left;max-width:none;top:92px;bottom:auto}}
+</style>
+<header class="hero">
+ <div class="copy">
+  <nav><a href="#work">Projects</a><a href="#path">Experience</a><a href="#kit">Skills</a><a href="#contact">Contact</a><a href="https://www.linkedin.com/in/will-scott9214/" target="_blank" rel="noopener">LinkedIn</a></nav>
+  <div>
+   <h1 data-k="t1">I write the software that moves robots.</h1>
+   <p data-k="t2">I'm Will Scott, a Mechatronics Engineering &amp; Society student at McMaster. As Director of Software for the McMaster Mars Rover team, I lead about 12 people and build robot vision and arm control software. I graduate in spring 2029 from a five-year program and I'm looking for co-op roles.</p>
+   <div class="btns"><a class="btn" href="#work">See my projects</a><a class="btn alt" href="#contact">Get in touch</a></div>
+  </div>
+ </div>
+ <div class="rig">
+  <canvas id="arm" aria-label="Simplified robot arm that follows your pointer"></canvas>
+  <div class="read" aria-hidden="true"><div>Shoulder<b id="j1">0°</b></div><div>Elbow<b id="j2">0°</b></div><div>Wrist<b id="j3">0°</b></div></div>
+  <p class="hint" data-k="t3">Move your pointer or tap. A simplified 2D sketch of inverse kinematics, the problem behind my rover arm work.</p>
+ </div>
+</header>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.card{border:0;text-align:left;background:#fff;color:var(--ink);display:flex;flex-direction:column;border-radius:6px;overflow:hidden}
+.card:hover h3{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
+.shot{flex:1;min-height:190px;display:grid;place-items:center;position:relative;background:#cfd7e6}
+.shot svg{width:min(70%,300px);fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.wide{display:block;width:100%;max-width:520px;margin:16px auto 6px;border-radius:6px}.cap{text-align:center;font-size:.9rem;color:var(--mute)}
+.a .shot img{object-fit:contain}.a .shot{background:#000!important}.c .shot{min-height:320px;background:#101828}.c .shot img{object-fit:contain}
+.shot small{position:absolute;left:14px;bottom:10px;color:var(--mute)}
+.txt{padding:22px 24px 26px}.txt h3{font-size:clamp(1.4rem,2.2vw,2.1rem);margin-bottom:8px}
+.txt span{display:block;margin-top:12px;color:var(--mute);font-size:.92rem}
+.a{grid-column:span 7;grid-row:span 2;background:var(--ink);color:#fff}.a .shot{background:#1d2942;min-height:320px}.a .shot svg{stroke:var(--sig)}.a .txt span{color:#c3ccdc}
+.b,.c{grid-column:span 5}.c{background:var(--sig)}.c .shot{background:#f5b50f}.c .shot svg{stroke:var(--ink)}.c .txt span{color:var(--ink)}
+.d{grid-column:span 12;flex-direction:row}.d .txt{flex:1;align-self:center}.d .shot{flex:1}
+@media(max-width:860px){.a,.b,.c,.d{grid-column:span 12;grid-row:auto}.d{flex-direction:column}}
+dialog{margin:auto;border:0;border-radius:8px;width:min(760px,94vw);max-height:88vh;padding:clamp(22px,4vw,44px);color:var(--ink)}
+dialog::backdrop{background:#101828cc}
+dialog h3{font-size:2rem;margin-bottom:12px}dialog h4{margin:22px 0 6px;font-size:1.1rem}dialog ul{padding-left:20px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0!important}.flow li{background:var(--paper);padding:8px 12px;border-left:4px solid var(--blue)}
+dialog form{float:right}dialog form button{border:0;background:var(--ink);color:#fff;padding:8px 14px;border-radius:4px}
+</style>
+<section id="work"><h2 data-k="t4">Things I've built</h2>
+<div class="grid">
+ <div class="card a" data-d="d3" role="button" tabindex="0"><div class="shot" data-slot="card-d3"><img src="aruco-keyboard.jpg" alt="Camera view of a keyboard with ArUco markers at its four corners"></div><div class="txt"><h3 data-k="t11">A robot arm that types</h3><p data-k="t12">I built the ArUco vision pipeline, under 1 mm error per key on real camera hardware, and MoveIt planning for a simulated arm.</p><span data-k="t13">ROS 2, MoveIt, computer vision</span></div></div>
+ <div class="card b" data-d="d2" role="button" tabindex="0"><div class="shot" data-slot="card-d2"><svg viewBox="0 0 200 110"><rect x="10" y="40" width="50" height="30" rx="4"/><path d="M60 55l110-45M60 55l110 45M60 55h50"/><path d="M130 80q15-60 55-30" stroke-dasharray="6 7"/></svg></div><div class="txt"><h3 data-k="t8">Real-time depth vision</h3><p data-k="t9">Filtering depth-camera data for real-time position tracking in a York University research lab.</p><span data-k="t10">OpenCV, depth sensing, C, Python</span></div></div>
+ <div class="card c" data-d="d1" role="button" tabindex="0"><div class="shot" data-slot="card-d1"><svg viewBox="0 0 200 120"><path d="M30 108h60M60 108V88L95 40l55 18 22-10M172 48l12-10M172 48l12 10"/><circle cx="60" cy="88" r="7"/><circle cx="95" cy="40" r="7"/><circle cx="150" cy="58" r="7"/></svg></div><div class="txt"><h3 data-k="t5">Six-degree-of-freedom rover arm</h3><p data-k="t6">I worked on the software that turns MoveIt joint values into motor commands for Maxwell's arm, including its differential wrist. Tested in simulation.</p><span data-k="t7">ROS 2, MoveIt, CAN, C/C++, Python</span></div></div>
+ <div class="card d" data-d="d4" role="button" tabindex="0"><div class="txt"><h3 data-k="t14">Actuated rover camera</h3><p data-k="t15">A three-axis servo camera the operator steers from an Xbox D-pad to guide the driver.</p><span data-k="t16">Arduino Nano, Micro-ROS, Python</span></div><div class="shot" data-slot="card-d4"><svg viewBox="0 0 200 100"><rect x="70" y="20" width="70" height="42" rx="5"/><circle cx="105" cy="41" r="13"/><path d="M105 62v14M80 92h50l-12-16h-26zM45 25q-18 18 0 34M45 25l-10 2M45 25l-1 10"/></svg></div></div>
+</div></section>
+
+<dialog id="d1"><form method="dialog"><button>Close</button></form><div class="body" data-h="d1"><h3>Rover arm control</h3><p>Software for the six-degree-of-freedom arm on Maxwell, McMaster Mars Rover's V2 rover.</p><h4>Problem</h4><p>A target position has to become joint values, then commands for the motor controllers, including a differential wrist where two motors share the work of two joint motions.</p><h4>What I did</h4><ul><li>Worked on the software between MoveIt's inverse kinematics and the motor controllers.</li><li>Translated model joint values into motor commands.</li><li>Communicated software design needs to the mechanical and electrical subteams.</li></ul><h4>Control path</h4><ul class="flow"><li>Joystick input</li><li>Desired 3D position</li><li>MoveIt inverse kinematics</li><li>Joint values</li><li>Motor commands</li></ul><h4>Hardest part</h4><p>Working out the encoders and the differential wrist while also learning ROS 2. I kept getting the differential directions wrong, and solved it through trial and error, working through the math and learning robot kinematics.</p><h4>Status</h4><p>The arm moves in simulation. Verifying it on the physical arm is the next step.</p></div><div class="gallery" data-g="d1"></div></dialog>
+<dialog id="d2"><form method="dialog"><button>Close</button></form><div class="body" data-h="d2"><h3>Real-time depth vision</h3><p>Research student, York University, summer 2025.</p><h4>Problem</h4><p>Get reliable position data for a small object from a depth camera, where background noise could be mistaken for the object.</p><h4>What I did</h4><ul><li>Processed depth-camera data with OpenCV in Python and C.</li><li>Built an adjustable distance filter to remove background readings.</li><li>Tried object detection and found it did not suit this setup.</li><li>Visualized the data for the research team.</li></ul><h4>Outcome</h4><p>The lab used the position data in its real-time control work.</p></div><div class="gallery" data-g="d2"></div></dialog>
+<dialog id="d3"><form method="dialog"><button>Close</button></form><div class="body" data-h="d3"><h3>A robot arm that types</h3><p>A McMaster Mars Rover project based on the URC 2027 autonomous typing task: given 3 to 6 letters, the arm types them on a keyboard.</p><h4>Problem</h4><p>Typing follows a drive of more than 100 metres, so the arm's starting configuration is not known.</p><h4>What I did</h4><ul><li>Helped set up the arm: mechanical URDF export, MoveIt Setup Assistant and visualization in RViz.</li><li>Built everything after that setup myself, from vision on real hardware to motion planning in simulation.</li><li>Wrote an OpenCV vision pipeline and a ROS 2 client that sends pose estimates to an arm node, which plans trajectories in MoveIt.</li></ul><h4>How it works</h4><ul class="flow"><li>Detect four ArUco tags on the keyboard corners</li><li>Estimate the keyboard pose</li><li>Look up each key in a key map</li><li>Transform camera, keyboard and base frames</li><li>Plan the motion in MoveIt</li></ul><h4>Result</h4><p>Under 1 mm of error on each key. The vision runs on a real camera and keyboard; the arm runs in simulation.</p></div><div class="gallery" data-g="d3"></div></dialog>
+<dialog id="d4"><form method="dialog"><button>Close</button></form><div class="body" data-h="d4"><h3>Actuated rover camera</h3><p>A three-degree-of-freedom servo camera for McMaster Mars Rover.</p><h4>Why it matters</h4><p>The team can't be near the rover during tasks, so cameras are our only view. This one lets us look in several directions to diagnose problems and guide the driver.</p><h4>What I did</h4><ul><li>Programmed the servo control over PWM with Arduino and Micro-ROS.</li><li>Mapped the Xbox D-pad to camera movement.</li></ul><h4>Control path</h4><ul class="flow"><li>D-pad input</li><li>Embedded control</li><li>PWM to three servos</li><li>Camera movement</li></ul></div><div class="gallery" data-g="d4"></div></dialog>
+
+<style>
+#path{background:#fff}
+.line{display:grid;grid-template-columns:repeat(3,1fr);border-top:4px solid var(--ink)}
+.line>div{padding:28px 28px 0 0;position:relative}
+.line>div::before{content:"";position:absolute;top:-12px;left:0;width:20px;height:20px;border-radius:50%;background:var(--sig);border:4px solid var(--ink)}
+.line time{font-weight:700;color:var(--blue)}.line h3{font-size:1.5rem;margin:8px 0}.line p+p{margin-top:8px;color:var(--mute)}
+@media(max-width:760px){.line{grid-template-columns:1fr;gap:30px}}
+</style>
+<section id="path"><h2 data-k="t17">Where I've done it</h2><div class="line">
+ <div><time data-k="t18">2024 to present</time><h3 data-k="t19">McMaster Mars Rover</h3><p data-k="t20">Director of Software since fall 2026. Software team member, 2024 to 2026.</p><p data-k="t21">Leading about 12 people and working toward more in-person work, shared design decisions and collaboration across disciplines.</p></div>
+ <div><time data-k="t26">Summer 2025</time><h3 data-k="t27">York University</h3><p data-k="t28">Research student in a robotics lab.</p><p data-k="t29">Real-time tracking with depth sensing.</p></div>
+ <div><time data-k="t22">2024 to 2026</time><h3 data-k="t23">McMaster Engineering Society</h3><p data-k="t24">VP External Relations, 2025 to 2026. Director of Events, 2024 to 2025.</p><p data-k="t25">Faculty-wide events and engagement with provincial and national engineering organizations.</p></div>
+</div></section>
+
+<style>
+dl{display:grid;grid-template-columns:minmax(120px,280px) 1fr;border-top:2px solid var(--ink)}
+dt,dd{padding:18px 0;border-bottom:2px solid var(--ink)}dt{font-weight:600}
+dd{font-size:clamp(1.2rem,2.6vw,2.1rem);font-stretch:112%;font-weight:700;line-height:1.3}@media(max-width:600px){dl{grid-template-columns:1fr}dt{border:0;padding-bottom:0}dd{padding-top:4px}}
+#contact{background:var(--ink);color:#fff}#contact p{max-width:52ch;margin-bottom:26px}.social{display:flex;gap:24px;margin-top:24px;font-weight:700}#mail{font-size:clamp(1.1rem,3vw,2rem);font-weight:700;margin-bottom:20px;overflow-wrap:anywhere}
+</style>
+<section id="kit"><h2 data-k="t30">What I work with</h2><dl>
+ <dt data-k="t31">Programming</dt><dd data-k="t32">C, C++, Python, MATLAB</dd>
+ <dt data-k="t33">Robotics</dt><dd data-k="t34">ROS 2, MoveIt, Micro-ROS, Gazebo</dd>
+ <dt data-k="t35">Vision</dt><dd data-k="t36">OpenCV, ArUco, RealSense</dd>
+ <dt data-k="t37">Hardware</dt><dd data-k="t38">Arduino, CAN, Speedgoat</dd>
+ <dt data-k="t39">Design and modelling</dt><dd data-k="t40">SolidWorks, Simulink</dd>
+</dl></section>
+<section id="contact"><h2 data-k="t41">Let's talk</h2><p data-k="t42">I'm interested in co-op roles in robotics, embedded systems, software development and engineering research.</p><div id="mail" data-k="mail">will.scott9214@gmail.com</div><button class="btn" id="copy">Copy email</button><p class="social"><a href="https://www.linkedin.com/in/will-scott9214/" target="_blank" rel="noopener">LinkedIn</a></p></section>
+
+<style>
+.bar{position:fixed;right:16px;bottom:16px;z-index:5;display:flex;gap:8px;align-items:center;background:#fff;color:var(--ink);padding:8px;border-radius:8px;box-shadow:0 4px 24px #0005;max-width:92vw;flex-wrap:wrap}
+.bar[hidden]{display:none}.bar button,.tool{border:0;background:var(--ink);color:#fff;padding:9px 14px;border-radius:4px;font:600 .9rem Archivo,system-ui,sans-serif;cursor:pointer}
+.video{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:6px;margin-top:18px}.watch{display:inline-block;margin-top:18px;background:var(--sig);padding:11px 18px;border-radius:4px;font-weight:700;text-decoration:none}.vurl{display:block;width:100%;margin:12px 0;padding:10px;font:inherit;border:2px dashed #ff7a00;border-radius:4px}
+.tools{position:absolute;top:10px;right:10px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;z-index:2}.move{display:flex;align-items:center;gap:8px;background:#fff;color:var(--ink);padding:6px 10px;border-radius:4px;font-size:.85rem;font-weight:600}.gallery figure{margin-top:18px;text-align:center}.gallery img{max-width:100%;max-height:60vh;border-radius:6px}
+.gallery figcaption{font-size:.9rem;color:var(--mute)}.editing [contenteditable]{outline:2px dashed #ff7a00;outline-offset:2px;cursor:text}.editing .gallery{margin-top:16px}
+</style>
+<div class="bar" id="bar" hidden><span id="msg"></span><button id="edit">Edit page</button><button id="save" hidden>Save changes</button></div>
+<input type="file" id="pick" accept="image/*" hidden>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js"></script>
+<script>
+document.querySelectorAll('dialog').forEach(d=>d.onclick=e=>{if(e.target===d)d.close()});
+copy.onclick=()=>navigator.clipboard.writeText(mail.textContent).then(()=>copy.textContent='Email copied').catch(()=>copy.textContent='Select the address above');
+const c=document.getElementById('arm'),x=c.getContext('2d');let W,H,L,base,t,p,raf;
+function size(){const r=c.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);L=Math.min(W,H)*.29;base={x:W*.3,y:H*.84};t={x:W*.68,y:H*.42};p={...t};draw()}
+function draw(){
+ const ww=L*.35,dx=p.x-ww-base.x,dy=base.y-p.y,d=Math.max(L*.25,Math.min(Math.hypot(dx,dy),L*1.99));
+ const el=-Math.acos(Math.max(-1,Math.min(1,(d*d-2*L*L)/(2*L*L)))),sh=Math.atan2(dy,dx)-el/2;
+ const a={x:base.x+L*Math.cos(sh),y:base.y-L*Math.sin(sh)},b={x:a.x+L*Math.cos(sh+el),y:a.y-L*Math.sin(sh+el)},e={x:b.x+ww,y:b.y};
+ x.clearRect(0,0,W,H);x.lineCap='round';
+ x.strokeStyle='#ffffff55';x.lineWidth=2;x.beginPath();x.arc(base.x,base.y,L*2,Math.PI,0);x.stroke();
+ const seg=(m,n,w)=>{x.strokeStyle='#fff';x.lineWidth=w;x.beginPath();x.moveTo(m.x,m.y);x.lineTo(n.x,n.y);x.stroke()};
+ seg(base,a,22);seg(a,b,16);seg(b,e,10);
+ x.fillStyle='#fff';x.fillRect(base.x-44,base.y,88,20);
+ for(const j of[base,a,b]){x.fillStyle='#ffc42e';x.beginPath();x.arc(j.x,j.y,11,0,7);x.fill();x.fillStyle='#101828';x.beginPath();x.arc(j.x,j.y,4,0,7);x.fill()}
+ x.strokeStyle='#ffc42e';x.lineWidth=4;x.beginPath();x.moveTo(e.x+14,e.y-12);x.lineTo(e.x,e.y-12);x.lineTo(e.x,e.y+12);x.lineTo(e.x+14,e.y+12);x.stroke();
+ x.lineWidth=2;x.beginPath();x.arc(t.x,t.y,16,0,7);x.moveTo(t.x-24,t.y);x.lineTo(t.x+24,t.y);x.moveTo(t.x,t.y-24);x.lineTo(t.x,t.y+24);x.stroke();
+ const deg=r=>Math.round(r*180/Math.PI)+'°';j1.textContent=deg(sh);j2.textContent=deg(el);j3.textContent=deg(-sh-el);
+}
+function step(){p.x+=(t.x-p.x)*.14;p.y+=(t.y-p.y)*.14;draw();raf=Math.hypot(t.x-p.x,t.y-p.y)>.5?requestAnimationFrame(step):0}
+function aim(e){const r=c.getBoundingClientRect();t={x:e.clientX-r.left,y:e.clientY-r.top};if(matchMedia('(prefers-reduced-motion:reduce)').matches){p={...t};draw()}else if(!raf)step()}
+c.onpointermove=c.onpointerdown=aim;addEventListener('resize',size);size();
+
+const $=(s,r=document)=>[...r.querySelectorAll(s)],byId=i=>document.getElementById(i);
+let data={text:{},html:{},cards:{'card-d3':'aruco-keyboard.jpg','card-d1':'arm-tile.jpg','card-d2':'depth-art.svg','card-d4':'rover-art.svg'},photos:{d1:[{src:'arm-bench.jpg',cap:'The rover arm on the bench.'},{src:'arm-rviz.jpg',cap:'The arm model in simulation.'}],d3:[{src:'aruco-screen.jpg',cap:'The ArUco feed running beside our ROS 2 workspace.'}]}},editing=false,dirty=false,files={},previews={},target,api;
+const clean=h=>window.DOMPurify?DOMPurify.sanitize(h,{ALLOWED_TAGS:['h3','h4','p','ul','ol','li','br','b','i','strong','em','div'],ALLOWED_ATTR:['class']}):null;
+const url=s=>previews[s]||s;
+function el(tag,props){return Object.assign(document.createElement(tag),props)}
+function changed(){dirty=true;byId('msg').textContent='Unsaved changes'}
+const images=()=>[...Object.values(data.cards),...Object.values(data.photos).flat().map(x=>x.src)];
+let onServer=[];
+function renderImages(){
+ $('[data-slot]').forEach(s=>{const k=s.dataset.slot,src=data.cards[k];$('img,.tools',s).forEach(n=>n.remove());
+  $('svg,small',s).forEach(n=>n.style.display=src?'none':'');
+  let pic;if(src){pic=el('img',{src:url(src),alt:s.parentNode.querySelector('h3').textContent});pic.style.objectPosition='50% '+((data.pos||{})[k]??50)+'%';s.append(pic)}
+  if(editing){const t=el('div',{className:'tools'});t.append(tool(src?'Change photo':'Add photo',{card:k}));if(src){t.append(tool('Remove',null,()=>{delete data.cards[k]}));t.append(slider(k,pic))}s.append(t)}});
+ $('[data-g]').forEach(g=>{const k=g.dataset.g,list=data.photos[k]||[];g.textContent='';videoBlock(g,k);
+  list.forEach((ph,i)=>{const f=el('figure'),c=el('figcaption',{textContent:ph.cap||(editing?'Type a caption':'')});f.append(el('img',{src:url(ph.src),alt:ph.cap||'Project photo'}),c);
+   if(editing){c.contentEditable=true;c.oninput=()=>{ph.cap=c.textContent;changed()};f.append(tool('Remove photo',null,()=>list.splice(i,1)))}g.append(f)});
+  if(editing)g.append(tool('Add photo to this project',{gallery:k}))});
+}
+function videoBlock(g,k){
+ const v=(data.videos||={})[k]||'',ok=/^https:\/\//.test(v),yt=v.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/))([\w-]{11})/);
+ if(ok&&yt&&!window.claude&&location.protocol!=='file:')g.append(el('iframe',{className:'video',src:'https://www.youtube-nocookie.com/embed/'+yt[1],title:'Project demo video',allowFullscreen:true}));
+ else if(ok)g.append(el('a',{className:'watch',href:v,target:'_blank',rel:'noopener',textContent:'Watch the demo video'}));
+ if(editing){const i=el('input',{type:'url',className:'vurl',value:v,placeholder:'Paste a video link (https://…)'});i.oninput=()=>{data.videos[k]=i.value.trim();changed()};i.onchange=()=>renderImages();g.append(i)}
+}
+function slider(k,pic){const l=el('label',{className:'move',textContent:'Move up or down'}),i=el('input',{type:'range',min:0,max:100,value:(data.pos||{})[k]??50});
+ i.oninput=()=>{(data.pos||={})[k]=+i.value;pic.style.objectPosition='50% '+i.value+'%';changed()};l.append(i);return l}
+function tool(label,where,action){const b=el('button',{type:'button',className:'tool',textContent:label});
+ b.onclick=e=>{e.stopPropagation();if(where){target=where;byId('pick').value='';byId('pick').click()}else{action();changed();renderImages()}};return b}
+byId('pick').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+ try{const im=await createImageBitmap(f),s=Math.min(1,1600/Math.max(im.width,im.height)),cv=el('canvas',{width:Math.round(im.width*s),height:Math.round(im.height*s)});
+  const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height);
+  const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.85)),path='img-'+Date.now()+'.jpg';files[path]=blob;previews[path]=URL.createObjectURL(blob);
+  if(target.card){data.cards[target.card]=path;delete data.pos?.[target.card]}else (data.photos[target.gallery]||=[]).push({src:path,cap:''});changed();renderImages();
+ }catch(err){alertMsg('That file could not be read. Use a JPG or PNG.')}};
+function alertMsg(t){byId('msg').textContent=t;$('dialog[open] .gallery').forEach(g=>g.append(el('p',{textContent:t})))}
+function setEditing(on){editing=on;document.body.classList.toggle('editing',on);
+ $('[data-k]').forEach(n=>{n.contentEditable=on?'plaintext-only':'false'});
+ if(window.DOMPurify)$('[data-h]').forEach(n=>{n.contentEditable=on});
+ byId('edit').textContent=on?'Stop editing':'Edit page';byId('save').hidden=!on&&!dirty;renderImages()}
+document.addEventListener('input',e=>{const k=e.target.closest?.('[data-k]'),h=e.target.closest?.('[data-h]');if(k)data.text[k.dataset.k]=k.textContent;else if(h)data.html[h.dataset.h]=h.innerHTML;else return;changed()});
+$('[data-d]').forEach(c=>{const open=e=>{if(editing&&e.target.closest('[contenteditable=plaintext-only],.tools'))return;byId(c.dataset.d).showModal()};
+ c.onclick=open;c.onkeydown=e=>{if(e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(e)}}});
+byId('edit').onclick=()=>setEditing(!editing);
+byId('save').onclick=async()=>{const out={...files},used=JSON.stringify(data);for(const k in out)if(!used.includes(k))delete out[k];
+ for(const k in data.html){const c=clean(data.html[k]);if(c!==null)data.html[k]=c}
+ for(const f of onServer)if(!used.includes(f))out[f]=null;
+ out['content.json']=JSON.stringify(data);byId('msg').textContent='Saving…';
+ try{await api.publish(out);onServer=images();files={};dirty=false;byId('msg').textContent='Saved'}
+ catch(err){byId('msg').textContent=err.code==='conflict'?'The page changed elsewhere. Reload, then edit again.':err.code==='capability_disabled'?'Saving is off in this view (for example, while shared publicly).':'Could not save. Try again. ('+err.code+')'}};
+addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
+(async()=>{let loaded=false;
+ try{const r=await fetch('content.json');if(r.ok){data=await r.json();loaded=true}}catch(e){}
+ for(const k in data.text){const n=document.querySelector(`[data-k="${k}"]`);if(n)n.textContent=data.text[k]}
+ for(const k in data.html){const n=document.querySelector(`[data-h="${k}"]`),c=clean(data.html[k]);if(n&&c!==null)n.innerHTML=c}
+ renderImages();onServer=images();
+ if(!loaded||!window.claude)return;
+ const [a,u]=await Promise.all([claude.use('artifact'),claude.use('user')]);
+ if(a&&u&&await u.canEdit()){api=a;byId('bar').hidden=false}
+})();
+</script></body></html>
